@@ -1,0 +1,124 @@
+<div class="char-phone-snooper-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>📱 Char Phone Snooper (iOS Edition)</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+            <div>
+                <input id="phone_snooper_enabled" type="checkbox" />
+                <label for="phone_snooper_enabled">เปิดใช้งานระบบดักจับโทรศัพท์</label>
+            </div>
+            <hr>
+            <p style="font-size: 0.85em; color: #a5a5a5;">
+                <b>คำสั่งสำหรับ AI (Author's Note):</b><br><br>
+                <i>1. Diary: </i><code>&lt;diary&gt;ความลับ&lt;/diary&gt;</code><br>
+                <i>2. แชท: </i><code>&lt;chat to="NPC"&gt;ข้อความ&lt;/chat&gt;</code><br>
+                <i>3. รับแชท: </i><code>&lt;chat from="NPC"&gt;ข้อความ&lt;/chat&gt;</code><br>
+                <i>4. การเงิน: </i><code>&lt;bank amount="-150" detail="ค่ากาแฟ"&gt;&lt;/bank&gt;</code><br>
+                <i>5. ค้นหาเว็บ: </i><code>&lt;search&gt;วิธีง้อแฟน&lt;/search&gt;</code>
+            </p>
+            <div style="margin-top: 10px;">
+                <input id="open_phone_btn" class="menu_button" type="submit" value="📱 เปิดหน้าจอ iPhone" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="snooper_phone_modal" class="snooper-modal-overlay" style="display: none;">
+    <button id="close_phone_btn" class="overlay-close-btn" title="ปิดโทรศัพท์"><i class="fa-solid fa-xmark"></i></button>
+
+    <div class="iphone-pro-max-container">
+        
+        <div class="iphone-bezel-inner"></div>
+        <div class="dynamic-island"><div class="dynamic-island-camera"></div></div>
+        <div class="ios-status-bar">
+            <div class="ios-time snooper-real-time-clock">00:00</div>
+            <div class="ios-status-icons"><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></div>
+        </div>
+        
+        <div class="snooper-phone-screen">
+            <div id="snooper_lock_screen" class="snooper-screen-view ios-wallpaper-blur">
+                <div class="lock-header">
+                    <i class="fa-solid fa-lock" style="font-size: 1.2em; margin-bottom: 5px;"></i>
+                    <div class="lock-time snooper-real-time-clock">00:00</div>
+                </div>
+                <div class="passcode-section">
+                    <div class="passcode-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="keypad">
+                        <button class="keypad-btn" data-num="1">1</button><button class="keypad-btn" data-num="2">2<span>ABC</span></button><button class="keypad-btn" data-num="3">3<span>DEF</span></button>
+                        <button class="keypad-btn" data-num="4">4<span>GHI</span></button><button class="keypad-btn" data-num="5">5<span>JKL</span></button><button class="keypad-btn" data-num="6">6<span>MNO</span></button>
+                        <button class="keypad-btn" data-num="7">7<span>PQRS</span></button><button class="keypad-btn" data-num="8">8<span>TUV</span></button><button class="keypad-btn" data-num="9">9<span>WXYZ</span></button>
+                        <button class="keypad-btn empty"></button><button class="keypad-btn" data-num="0">0</button><button class="keypad-btn empty"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="snooper_home_screen" class="snooper-screen-view ios-wallpaper" style="display: none;">
+                <div class="app-grid">
+                    <div class="app-icon-wrapper" id="app_icon_notes">
+                        <div class="ios-icon journal-app"><div class="journal-accent"></div></div>
+                        <span class="app-label">Journal</span>
+                    </div>
+                    <div class="app-icon-wrapper" id="app_icon_safari">
+                        <div class="ios-icon safari-app"><i class="fa-regular fa-compass"></i></div>
+                        <span class="app-label">Safari</span>
+                    </div>
+                </div>
+                <div class="ios-dock">
+                    <div class="app-icon-wrapper" id="app_icon_messages"><div class="ios-icon messages-app"><i class="fa-solid fa-comment" style="color:white; font-size: 1.8em;"></i></div></div>
+                    <div class="app-icon-wrapper" id="app_icon_bank">
+                        <div class="ios-icon wallet-app"><div class="wallet-card-bg"></div><div class="wallet-card-fg"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="snooper_chat_screen" class="snooper-screen-view ios-app-bg" style="display: none;">
+                <div class="ios-nav-bar"><button class="ios-back-btn" id="back_from_chat"><i class="fa-solid fa-chevron-left"></i> Edit</button><div class="ios-nav-title">Messages</div><button class="ios-action-btn"><i class="fa-regular fa-pen-to-square"></i></button></div>
+                <div class="chat-app-body" id="snooper_chat_list_body"></div>
+            </div>
+
+            <div id="snooper_chat_room_screen" class="snooper-screen-view ios-app-bg" style="display: none;">
+                <div class="ios-nav-bar blur-nav"><button class="ios-back-btn" id="back_from_chat_room"><i class="fa-solid fa-chevron-left"></i><span class="unread-badge">1</span></button><div class="chat-npc-info"><div class="ios-nav-avatar"><i class="fa-solid fa-user"></i></div><div id="snooper_chat_room_title" class="npc-name ios-nav-title-small">Name</div></div><button class="ios-action-btn"><i class="fa-solid fa-video"></i></button></div>
+                <div class="chat-room-body" id="snooper_chat_room_messages"></div>
+            </div>
+            
+            <div id="snooper_diary_screen" class="snooper-screen-view ios-app-bg" style="display: none;">
+                <div class="ios-nav-bar blur-nav"><button class="ios-back-btn" id="back_from_diary" style="color: #d63031;"><i class="fa-solid fa-chevron-left"></i></button><div class="ios-nav-title">Journal</div><button class="ios-action-btn" style="color: #d63031;"><i class="fa-solid fa-plus"></i></button></div>
+                <div class="diary-app-body" id="snooper_diary_feed"></div>
+            </div>
+
+            <div id="snooper_diary_detail_screen" class="snooper-screen-view ios-app-bg" style="display: none;">
+                <div class="ios-nav-bar blur-nav"><button class="ios-back-btn" id="back_from_diary_detail" style="color: #d63031;"><i class="fa-solid fa-chevron-left"></i> Journal</button><div class="ios-nav-title">Entry</div><button class="ios-action-btn" style="color: #d63031;"><i class="fa-solid fa-ellipsis-circle"></i></button></div>
+                <div class="diary-detail-body"><div id="snooper_diary_detail_date" class="diary-detail-date"></div><div id="snooper_diary_detail_text" class="diary-detail-text"></div></div>
+            </div>
+
+            <div id="snooper_bank_screen" class="snooper-screen-view ios-app-bg-dark" style="display: none;">
+                <div class="ios-nav-bar transparent-nav"><button class="ios-back-btn" id="back_from_bank" style="color: #fff;"><i class="fa-solid fa-chevron-left"></i></button><div class="ios-nav-title" style="color: #fff;">Wallet</div><button class="ios-action-btn" style="color: #fff;"><i class="fa-solid fa-plus-circle"></i></button></div>
+                <div class="bank-app-body"><div class="apple-card"><div class="card-logo"><i class="fa-brands fa-apple"></i> Card</div><div class="card-balance"><span style="font-size: 0.4em; vertical-align: top;">฿</span><span id="snooper_bank_balance_amount">50,000.00</span></div></div><div class="tx-section-title">Latest Transactions</div><div class="bank-tx-list" id="snooper_bank_tx_list"></div></div>
+            </div>
+
+            <div id="snooper_safari_screen" class="snooper-screen-view" style="display: none; background: #f2f2f7;">
+                <div class="ios-nav-bar blur-nav" style="height: 85px;">
+                    <button class="ios-back-btn" id="back_from_safari"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="ios-nav-title">History</div>
+                    <button class="ios-action-btn" style="color: transparent;"><i class="fa-solid fa-book-open"></i></button>
+                </div>
+                <div class="safari-app-body" id="snooper_safari_history_list">
+                    </div>
+                <div class="safari-bottom-bar">
+                    <i class="fa-solid fa-chevron-left" style="color: #d1d1d6;"></i>
+                    <i class="fa-solid fa-chevron-right" style="color: #d1d1d6;"></i>
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    <i class="fa-solid fa-book" style="color: #007aff;"></i>
+                    <i class="fa-regular fa-clone"></i>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="ios-home-indicator-area">
+            <div class="ios-home-indicator"></div>
+        </div>
+    </div>
+</div>
